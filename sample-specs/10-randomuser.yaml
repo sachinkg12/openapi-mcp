@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Random User Generator
+  description: Generates fake users with photos, names, addresses, contact info. Read-only, no auth.
+  version: "1.4.0"
+servers:
+  - url: https://randomuser.me
+paths:
+  /api/:
+    get:
+      operationId: generateUsers
+      summary: Generate one or more random users
+      parameters:
+        - name: results
+          in: query
+          description: How many users to generate
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5000
+            example: 3
+        - name: gender
+          in: query
+          description: Filter by gender
+          schema:
+            type: string
+            enum: [male, female]
+            example: female
+        - name: nat
+          in: query
+          description: Nationality filter (comma-separated ISO codes, e.g. "us,gb,in")
+          schema:
+            type: string
+            example: "in"
+        - name: seed
+          in: query
+          description: Stable seed so the same seed returns the same users
+          schema:
+            type: string
+            example: "openapi-mcp-demo"
+        - name: inc
+          in: query
+          description: Comma-separated fields to include (e.g. "name,email,picture")
+          schema:
+            type: string
+            example: "name,email,picture"
+        - name: exc
+          in: query
+          description: Comma-separated fields to exclude
+          schema:
+            type: string
+            example: "login"
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [json, csv, yaml, xml]
+            example: json
+      responses:
+        "200":
+          description: OK

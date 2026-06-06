@@ -1,0 +1,6 @@
+rootProject.name = 'openapi-mcp'
+
+include 'openapi-mcp-core'
+include 'openapi-mcp-server'
+include 'openapi-mcp-gradle-plugin'
+include 'demo-petstore'

@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: Open Library
+  description: Search books, look up works and authors. From the Internet Archive.
+  version: "1.0.0"
+servers:
+  - url: https://openlibrary.org
+paths:
+  /search.json:
+    get:
+      operationId: searchBooks
+      summary: Search for books
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "the lord of the rings"
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            example: 5
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /search/authors.json:
+    get:
+      operationId: searchAuthors
+      summary: Search for authors
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "tolkien"
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            example: 5
+      responses:
+        "200":
+          description: OK
+  /works/{workId}.json:
+    get:
+      operationId: getWork
+      summary: Get a work by ID
+      parameters:
+        - name: workId
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "OL27448W"
+      responses:
+        "200":
+          description: OK
+  /authors/{authorId}.json:
+    get:
+      operationId: getAuthor
+      summary: Get an author by ID
+      parameters:
+        - name: authorId
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "OL26320A"
+      responses:
+        "200":
+          description: OK

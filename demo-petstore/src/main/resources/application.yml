@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: demo-petstore
+  main:
+    web-application-type: servlet
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+        name: petstore-mcp-server
+        version: 0.1.0
+        instructions: >
+          This MCP server exposes the Swagger Petstore 3 REST API as MCP tools.
+          All tools forward to the live backend at https://petstore3.swagger.io/api/v3.
+        streamable-http:
+          mcp-endpoint: /mcp
+
+server:
+  port: 8090
+
+openapi-mcp:
+  spec-location: classpath:petstore-openapi.json
+  base-url: https://petstore3.swagger.io/api/v3
+  tool-name-prefix: petstore_
+  auth:
+    type: none
+
+logging:
+  level:
+    com.sg.oamcp: INFO
+    org.springframework.ai.mcp: INFO

@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: HTTPBin
+  description: Reflects the request you sent back at you. Useful for proving POST bodies and headers round-trip cleanly.
+  version: "1.0.0"
+servers:
+  - url: https://httpbin.org
+paths:
+  /get:
+    get:
+      operationId: echoGet
+      summary: Echo a GET request with any query params
+      parameters:
+        - name: name
+          in: query
+          schema:
+            type: string
+            example: "openapi-mcp"
+        - name: role
+          in: query
+          schema:
+            type: string
+            example: "speaker"
+      responses:
+        "200":
+          description: OK
+  /post:
+    post:
+      operationId: echoPost
+      summary: Echo a POST request body back to you
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message: { type: string, example: "hello from MCP" }
+                count:   { type: integer, example: 1 }
+                tags:    { type: array, items: { type: string }, example: ["mcp","demo"] }
+      responses:
+        "200":
+          description: OK
+  /status/{code}:
+    get:
+      operationId: returnStatus
+      summary: Force a specific HTTP status code
+      description: Try 200, 401, 404, 429, 500 to exercise the MCP error chain.
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 404
+      responses:
+        "200":
+          description: Variable
+  /delay/{seconds}:
+    get:
+      operationId: delayResponse
+      summary: Sleep the given seconds then respond 200
+      parameters:
+        - name: seconds
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 10
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /uuid:
+    get:
+      operationId: newUuid
+      summary: Get a random UUID
+      responses:
+        "200":
+          description: OK
+  /ip:
+    get:
+      operationId: callerIp
+      summary: Get the caller's IP address
+      responses:
+        "200":
+          description: OK

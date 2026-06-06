@@ -1,0 +1,19 @@
+plugins {
+    id 'java-gradle-plugin'
+}
+
+dependencies {
+    implementation project(':openapi-mcp-core')
+    implementation gradleApi()
+}
+
+gradlePlugin {
+    plugins {
+        openApiMcpPlugin {
+            id = 'com.sg.oamcp.openapi-mcp'
+            implementationClass = 'com.sg.oamcp.gradle.OpenApiMcpPlugin'
+            displayName = 'OpenAPI to MCP Gradle Plugin'
+            description = 'Generates an MCP tool catalogue from an OpenAPI 3.x spec at build time.'
+        }
+    }
+}

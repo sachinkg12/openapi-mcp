@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: PokeAPI
+  description: The original Pokemon REST API. Read-only, no auth.
+  version: "2.0.0"
+servers:
+  - url: https://pokeapi.co/api/v2
+paths:
+  /pokemon/{name}:
+    get:
+      operationId: getPokemon
+      summary: Get one Pokemon by name or ID
+      description: Returns species, types, stats, sprites and more for the given Pokemon.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          description: Pokemon name or numeric ID, e.g. "pikachu" or "25"
+          schema:
+            type: string
+            example: "pikachu"
+      responses:
+        "200":
+          description: OK
+  /pokemon:
+    get:
+      operationId: listPokemon
+      summary: List Pokemon
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            example: 10
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: OK
+  /type/{name}:
+    get:
+      operationId: getType
+      summary: Get details for a Pokemon type
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [normal, fire, water, electric, grass, ice, fighting, poison, ground, flying, psychic, bug, rock, ghost, dragon, dark, steel, fairy]
+            example: electric
+      responses:
+        "200":
+          description: OK
+  /ability/{name}:
+    get:
+      operationId: getAbility
+      summary: Get one ability by name
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "static"
+      responses:
+        "200":
+          description: OK
+  /berry/{name}:
+    get:
+      operationId: getBerry
+      summary: Get one berry by name
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "cheri"
+      responses:
+        "200":
+          description: OK

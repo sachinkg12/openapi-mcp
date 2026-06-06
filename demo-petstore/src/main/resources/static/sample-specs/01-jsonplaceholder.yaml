@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: JSONPlaceholder API
+  description: Fake REST API for prototyping and demos. Posts, comments, users, todos.
+  version: "1.0.0"
+servers:
+  - url: https://jsonplaceholder.typicode.com
+paths:
+  /posts:
+    get:
+      operationId: listPosts
+      summary: List posts
+      description: Returns the list of posts. Supports a `userId` filter.
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: OK
+    post:
+      operationId: createPost
+      summary: Create a post
+      description: Creates a new post. The fake API echoes the body back with an `id`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, body, userId]
+              properties:
+                title:  { type: string,  example: "Hello from openapi-mcp" }
+                body:   { type: string,  example: "OpenAPI to MCP in 90 seconds" }
+                userId: { type: integer, example: 1 }
+      responses:
+        "201":
+          description: Created
+  /posts/{id}:
+    get:
+      operationId: getPost
+      summary: Get one post by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /posts/{id}/comments:
+    get:
+      operationId: listCommentsForPost
+      summary: List comments on a post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /users/{id}:
+    get:
+      operationId: getUser
+      summary: Get one user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /todos:
+    get:
+      operationId: listTodos
+      summary: List todos
+      parameters:
+        - name: completed
+          in: query
+          required: false
+          schema:
+            type: boolean
+            example: false
+      responses:
+        "200":
+          description: OK

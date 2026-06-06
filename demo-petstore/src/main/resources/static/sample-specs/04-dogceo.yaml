@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: Dog CEO API
+  description: A free, no-auth API for dog breed lists and random dog images.
+  version: "1.0.0"
+servers:
+  - url: https://dog.ceo/api
+paths:
+  /breeds/list/all:
+    get:
+      operationId: listAllBreeds
+      summary: List all breeds and sub-breeds
+      responses:
+        "200":
+          description: OK
+  /breeds/image/random:
+    get:
+      operationId: randomImage
+      summary: Get one random dog image URL
+      responses:
+        "200":
+          description: OK
+  /breed/{breed}/images:
+    get:
+      operationId: listImagesForBreed
+      summary: List image URLs for a breed
+      parameters:
+        - name: breed
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "husky"
+      responses:
+        "200":
+          description: OK
+  /breed/{breed}/images/random/{count}:
+    get:
+      operationId: randomImagesForBreed
+      summary: Get N random image URLs for a breed
+      parameters:
+        - name: breed
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "labrador"
+        - name: count
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            example: 3
+      responses:
+        "200":
+          description: OK
+  /breed/{breed}/list:
+    get:
+      operationId: listSubBreeds
+      summary: List sub-breeds of a breed
+      parameters:
+        - name: breed
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "spaniel"
+      responses:
+        "200":
+          description: OK

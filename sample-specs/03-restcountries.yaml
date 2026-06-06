@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: REST Countries
+  description: Information about countries — search by name, currency, language, region.
+  version: "3.1.0"
+servers:
+  - url: https://restcountries.com/v3.1
+paths:
+  /name/{name}:
+    get:
+      operationId: searchByName
+      summary: Search countries by common or official name
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "india"
+        - name: fullText
+          in: query
+          description: Set true to match the exact name only.
+          schema:
+            type: boolean
+            example: false
+      responses:
+        "200":
+          description: OK
+  /alpha/{code}:
+    get:
+      operationId: getByAlphaCode
+      summary: Get a country by ISO 2 or 3 letter code
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "in"
+      responses:
+        "200":
+          description: OK
+  /region/{region}:
+    get:
+      operationId: listByRegion
+      summary: List countries in a region
+      parameters:
+        - name: region
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [africa, americas, asia, europe, oceania]
+            example: asia
+      responses:
+        "200":
+          description: OK
+  /currency/{currency}:
+    get:
+      operationId: listByCurrency
+      summary: List countries using a currency code
+      parameters:
+        - name: currency
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "inr"
+      responses:
+        "200":
+          description: OK
+  /lang/{language}:
+    get:
+      operationId: listByLanguage
+      summary: List countries that have a given language as official
+      parameters:
+        - name: language
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "hindi"
+      responses:
+        "200":
+          description: OK

@@ -1,0 +1,9 @@
+plugins {
+    id 'com.sg.oamcp.openapi-mcp' version '0.1.0'
+}
+
+openApiMcp {
+    specLocation = 'https://petstore3.swagger.io/api/v3/openapi.json'
+    baseUrl = 'https://petstore3.swagger.io/api/v3'
+    toolNamePrefix = 'petstore_'
+}

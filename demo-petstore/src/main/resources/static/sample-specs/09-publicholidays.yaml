@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Nager Public Holidays
+  description: National public holidays for any country and year. Read-only, no auth.
+  version: "3.0.0"
+servers:
+  - url: https://date.nager.at/api/v3
+paths:
+  /PublicHolidays/{year}/{country}:
+    get:
+      operationId: holidaysForYear
+      summary: Public holidays for a year and country
+      parameters:
+        - name: year
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 2026
+        - name: country
+          in: path
+          required: true
+          description: ISO 3166-1 alpha-2 country code
+          schema:
+            type: string
+            example: "US"
+      responses:
+        "200":
+          description: OK
+  /AvailableCountries:
+    get:
+      operationId: listSupportedCountries
+      summary: List supported countries
+      responses:
+        "200":
+          description: OK
+  /NextPublicHolidays/{country}:
+    get:
+      operationId: nextHolidays
+      summary: Next public holidays for a country (next 365 days)
+      parameters:
+        - name: country
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "IN"
+      responses:
+        "200":
+          description: OK
+  /IsTodayPublicHoliday/{country}:
+    get:
+      operationId: isTodayHoliday
+      summary: Returns 200 if today is a public holiday in country, 204 otherwise
+      parameters:
+        - name: country
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "DE"
+      responses:
+        "200":
+          description: Holiday
+        "204":
+          description: Not a holiday
+  /LongWeekend/{year}/{country}:
+    get:
+      operationId: longWeekends
+      summary: Long weekends in a year for a country
+      parameters:
+        - name: year
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 2026
+        - name: country
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "US"
+      responses:
+        "200":
+          description: OK

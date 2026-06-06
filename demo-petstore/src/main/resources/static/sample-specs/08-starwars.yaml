@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Star Wars API
+  description: Lookups for Star Wars films, people, planets and starships. Read-only, no auth.
+  version: "1.0.0"
+servers:
+  - url: https://swapi.py4e.com/api
+paths:
+  /people/{id}/:
+    get:
+      operationId: getPerson
+      summary: Get a person by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /people/:
+    get:
+      operationId: searchPeople
+      summary: Search people by name
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+            example: "luke"
+      responses:
+        "200":
+          description: OK
+  /films/{id}/:
+    get:
+      operationId: getFilm
+      summary: Get a film by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /planets/{id}/:
+    get:
+      operationId: getPlanet
+      summary: Get a planet by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: OK
+  /starships/{id}/:
+    get:
+      operationId: getStarship
+      summary: Get a starship by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 9
+      responses:
+        "200":
+          description: OK
